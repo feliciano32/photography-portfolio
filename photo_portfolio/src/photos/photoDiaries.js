@@ -14,7 +14,6 @@ const photoDiaries = [
   { src: "/images/photo_diaries/DSCF1191.jpg", width: 6240, height: 4160, alt: "" },
   { src: "/images/photo_diaries/DSCF1300.jpg", width: 6240, height: 4160, alt: "" },
   { src: "/images/photo_diaries/DSCF1425.jpg", width: 6240, height: 4160, alt: "" },
-  { src: "/images/photo_diaries/DSCF2501.jpg", width: 4160, height: 6240, alt: "" },
   { src: "/images/photo_diaries/DSCF2814.jpg", width: 4160, height: 6240, alt: "" },
   { src: "/images/photo_diaries/DSCF2904.jpg", width: 4160, height: 6240, alt: "" },
   { src: "/images/photo_diaries/DSCF3227.jpg", width: 4160, height: 6240, alt: "" },

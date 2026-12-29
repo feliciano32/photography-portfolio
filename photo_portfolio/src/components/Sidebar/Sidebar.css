@@ -43,6 +43,6 @@
 .nav-link:hover,
 .nav-link:active,
 .nav-link:focus {
-  color: inherit; /* or a specific hex/color value */
+  color: inherit;
   text-decoration: none;
 }

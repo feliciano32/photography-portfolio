@@ -1,0 +1,5 @@
+# Full-size original photos (kept out of the repo)
+images/
+
+# macOS
+.DS_Store

@@ -1,0 +1,48 @@
+.nav-links {
+  margin-top:30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar .nav-link{
+  font-family: "DIN Alternate", "DINAlternate-Bold", "Barlow", Arial, sans-serif;
+  font-size: 25px;
+  margin-left:25px;
+}
+
+.sidebar .nav-link:hover{
+  text-decoration: underline;
+}
+
+.contact-div{
+  display:flex;
+  flex-direction:column;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+.invisible{
+  display: none;
+}
+
+.contact-button{
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.contact-button:hover{
+  cursor: default;
+}
+
+.nav-link,
+.nav-link:visited,
+.nav-link:hover,
+.nav-link:active,
+.nav-link:focus {
+  color: inherit; /* or a specific hex/color value */
+  text-decoration: none;
+}

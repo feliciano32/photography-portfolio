@@ -1,0 +1,6 @@
+.main-header{
+  font-family: "Arial Black", "Arial Bold", Gadget, sans-serif;
+  font-weight: 900;
+  font-size: 225px;
+  text-box: trim-both cap alphabetic;
+}

@@ -1,0 +1,15 @@
+#home{
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 1vw;
+}
+
+#content{
+  display: grid;
+  height: 100%;
+  grid-template-columns: 1fr 80vw;
+  flex-grow: 1;
+  min-height: 0;
+  flex-shrink: 1;
+}

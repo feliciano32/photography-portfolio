@@ -24,4 +24,4 @@ dist-ssr
 *.sw?
 
 # Photos (kept out of the repo)
-public/images/
+

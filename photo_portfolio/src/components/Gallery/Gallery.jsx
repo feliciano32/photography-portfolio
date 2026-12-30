@@ -17,28 +17,23 @@ export default function Gallery({ photos }) {
 
         let snapTimer;
 
-        function snappingOff() {
+        function snapping() {
             clearTimeout(snapTimer); 
-            gallery.classList.remove('gallery-is-not-scrolling');
-            gallery.classList.add('gallery-is-scrolling');
-        }
-
-        function snappingOn() {
             snapTimer = setTimeout(() => {
                 gallery.classList.remove('gallery-is-scrolling');
                 gallery.classList.add('gallery-is-not-scrolling');
             }, 150);
+            gallery.classList.remove('gallery-is-not-scrolling');
+            gallery.classList.add('gallery-is-scrolling');
         }
 
-        gallery.addEventListener("wheel", snappingOff);
+        gallery.addEventListener("wheel", snapping);
         gallery.addEventListener("wheel", scrollSidewaysInstead, { passive: false });
-        gallery.addEventListener("scrollend", snappingOn);
 
         return () => {
-                    clearTimeout(snapTimer),
-                    gallery.removeEventListener("wheel", scrollSidewaysInstead),
-                    gallery.removeEventListener("wheel", snappingOff),
-                    gallery.removeEventListener("scrollend", snappingOn)
+                    clearTimeout(snapTimer);
+                    gallery.removeEventListener("wheel", scrollSidewaysInstead);
+                    gallery.removeEventListener("wheel", snapping);
                     };
     }, []);
 

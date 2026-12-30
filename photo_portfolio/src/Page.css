@@ -1,15 +1,50 @@
 #home{
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  padding-top: 1vw;
-}
-
-#content{
   display: grid;
-  height: 100%;
+  height: 100vh;
   grid-template-columns: 1fr 80vw;
   flex-grow: 1;
   min-height: 0;
   flex-shrink: 1;
+  grid-template-areas:
+    "a a"
+    "b c";
+}
+
+#phone-div{
+  display: flex;
+  flex-direction: row;
+}
+
+.main-header{
+  grid-area: a;
+}
+
+.sidebar{
+  grid-area: b;
+}
+
+.gallery-window{
+  grid-area: c;
+}
+
+@media (max-width: 768px) {
+  #home{
+    display: grid;
+    height: 100vh;
+    grid-template-columns: auto 1fr;
+    flex-grow: 1;
+    min-height: 0;
+    flex-shrink: 1;
+    grid-template-areas:
+    "a b"
+    "c c"
+    "d d";
+  }
+
+  #home.project-page {
+    grid-template-areas:
+      "b ."
+      "c c"
+      "d d";
+  }
 }

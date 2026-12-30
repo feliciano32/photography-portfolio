@@ -1,4 +1,5 @@
 import { useParams, Navigate } from 'react-router'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 import Sidebar from '../components/Sidebar/Sidebar'
 import Gallery from '../components/Gallery/Gallery'
 
@@ -11,6 +12,7 @@ import '../Page.css'
 
 function ProjectPage() {
     const params = useParams();
+    const isPhone = useMediaQuery('(max-width: 768px)')
 
     const sidelinks = [
         { text: "home", link: ""},
@@ -39,11 +41,9 @@ function ProjectPage() {
     }
 
     return (
-    <div id="home">
-        <div id="content">
+    <div id="home" className="project-page">
         <Sidebar sidelinks={finalSidelinks}></Sidebar>
         <Gallery photos={project.photos}></Gallery>
-        </div>
     </div>
     )
 }

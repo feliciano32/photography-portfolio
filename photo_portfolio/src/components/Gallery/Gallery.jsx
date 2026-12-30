@@ -40,13 +40,14 @@ export default function Gallery({ photos }) {
     return (
         <div className="gallery-window gallery-is-not-scrolling" ref={windowRef}>
             <div className="gallery-track">
-                {photos.map((photo) => (
+                {photos.map((photo, index) => (
                     <img
                         key={photo.src}
                         src={photo.src}
                         width={photo.width}
                         height={photo.height}
                         alt={photo.alt}
+                        loading={index > 1 ? "lazy" : "eager"}
                     />
                 ))}
             </div>

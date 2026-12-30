@@ -2,5 +2,6 @@
   font-family: "Arial Black", "Arial Bold", Gadget, sans-serif;
   font-weight: 900;
   font-size: 225px;
+  padding: 20px 0 0 10px;
   text-box: trim-both cap alphabetic;
 }

@@ -3,16 +3,27 @@ import './Gallery.css'
 
 export default function Gallery({ photos }) {
     const windowRef = useRef(null);
+    const trackRef = useRef(null);
+    const requestRef = useRef();
+
+    const ratios = photos
+        .map(photo => photo.width / photo.height);
+    const maxRatio = ratios.length > 0 ? Math.max(...ratios) : null;
 
     useEffect(() => {
         const gallery = windowRef.current;
+        const track = trackRef.current;
+        let angle = photos.length;
+        let target = 0;
+        let current = 0;
 
-        function scrollSidewaysInstead(event) {
-            const movingVertically = Math.abs(event.deltaY) > Math.abs(event.deltaX);
-            if (!movingVertically) return;
-
+        function spinOnWheel(event) {
             event.preventDefault();
-            gallery.scrollLeft += event.deltaY;    // scroll the gallery sideways by the same amount
+            target+=(Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY) * .1;
+            clearTimeout(snapTimer);
+            snapTimer = setTimeout(() => {
+                target = Math.round(target / angle) * angle;
+            }, 150);    // scroll the gallery sideways by the same amount
         }
 
         let snapTimer;
@@ -28,18 +39,25 @@ export default function Gallery({ photos }) {
         }
 
         gallery.addEventListener("wheel", snapping);
-        gallery.addEventListener("wheel", scrollSidewaysInstead, { passive: false });
+        gallery.addEventListener("wheel", spinOnWheel, { passive: false });
 
+        const animate = (time) => {
+        current+=(target-current)*.1;
+        track.style.setProperty('--spin', current + 'deg');
+        requestRef.current = requestAnimationFrame(animate);
+        };
+        requestRef.current = requestAnimationFrame(animate);
         return () => {
                     clearTimeout(snapTimer);
-                    gallery.removeEventListener("wheel", scrollSidewaysInstead);
+                    gallery.removeEventListener("wheel", spinOnWheel);
                     gallery.removeEventListener("wheel", snapping);
+                    cancelAnimationFrame(requestRef.current);
                     };
     }, []);
 
     return (
         <div className="gallery-window gallery-is-not-scrolling" ref={windowRef}>
-            <div className="gallery-track">
+            <div className="gallery-track" style={{ '--count': photos.length, '--max-ratio': maxRatio }} ref={trackRef}>
                 {photos.map((photo, index) => (
                     <img
                         key={photo.src}
@@ -48,6 +66,7 @@ export default function Gallery({ photos }) {
                         height={photo.height}
                         alt={photo.alt}
                         loading={index > 1 ? "lazy" : "eager"}
+                        style={{ '--i': index, '--ratio': photo.width / photo.height}}
                     />
                 ))}
             </div>

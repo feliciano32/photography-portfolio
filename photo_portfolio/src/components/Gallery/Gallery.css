@@ -1,31 +1,39 @@
 .gallery-window {
   width: 100%;
   height: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
   box-sizing: border-box;
+  perspective: 1500px;
+  overflow:hidden;
+  container-type: size
 }
 
 .gallery-window::-webkit-scrollbar { display: none; }
 
 .gallery-track {
-  display: flex;
-  gap: 32px;
   height: 100%;
-  width: 100%;  
-  width: max-content;
-  padding: 40px 40px 40px 300px;
+  width: 100%;
   box-sizing: border-box;
+  transform-style: preserve-3d;
+  position: relative;
+  --card-h: 70cqh;
+  --card-w: calc(var(--card-h) * var(--max-ratio));
+  --gap: 10px;
+  --angle: calc(360deg / var(--count));
+  --radius: calc(((var(--card-w) + var(--gap)) / 2 / tan(var(--angle) / 2)));
+  --spin: 0deg;
+  transform: translateZ(calc(var(--radius)*-1)) rotateY(var(--spin));
 }
 
 .gallery-track img {
-  height: 100%;
-  width: auto;
-  flex: 0 0 auto;
-  object-fit: cover;
-  scroll-snap-align: start;
+  height: var(--card-h);
+  width: calc(var(--card-h) * var(--ratio));
+  object-fit: contain;
   box-sizing: border-box;
+  transform: rotateY(calc(var(--i) * var(--angle))) translateZ(var(--radius));
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  backface-visibility: hidden
 }
 
 .gallery-is-scrolling{

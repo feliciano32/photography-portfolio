@@ -28,17 +28,6 @@ export default function Gallery({ photos }) {
 
         let snapTimer;
 
-        function snapping() {
-            clearTimeout(snapTimer); 
-            snapTimer = setTimeout(() => {
-                gallery.classList.remove('gallery-is-scrolling');
-                gallery.classList.add('gallery-is-not-scrolling');
-            }, 150);
-            gallery.classList.remove('gallery-is-not-scrolling');
-            gallery.classList.add('gallery-is-scrolling');
-        }
-
-        gallery.addEventListener("wheel", snapping);
         gallery.addEventListener("wheel", spinOnWheel, { passive: false });
 
         const animate = (time) => {
@@ -50,7 +39,6 @@ export default function Gallery({ photos }) {
         return () => {
                     clearTimeout(snapTimer);
                     gallery.removeEventListener("wheel", spinOnWheel);
-                    gallery.removeEventListener("wheel", snapping);
                     cancelAnimationFrame(requestRef.current);
                     };
     }, []);

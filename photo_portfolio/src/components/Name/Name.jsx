@@ -1,9 +1,20 @@
-import { useState } from 'react'
-import { useMediaQuery } from '../../hooks/useMediaQuery'
-import './Name.css'
+import { useMediaQuery } from '../../hooks/useMediaQuery';
+import './Name.css';
+import { useGSAP } from '@gsap/react';
+import { gsap } from 'gsap';
+import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
+import { TextPlugin } from "gsap/TextPlugin";
+
+gsap.registerPlugin(ScrambleTextPlugin);
+gsap.registerPlugin(TextPlugin);
+
 
 export default function Name() {
   const isPhone = useMediaQuery('(max-width: 768px)')
+
+  useGSAP(() => {
+    gsap.to('.main-header', {duration: 2, scrambleText: "FELICIANO."});
+  }, [])
 
   return (
     <>

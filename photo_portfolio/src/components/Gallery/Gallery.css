@@ -33,7 +33,7 @@
   position: absolute;
   inset: 0;
   margin: auto;
-  backface-visibility: hidden
+
 }
 
 .gallery-is-scrolling{

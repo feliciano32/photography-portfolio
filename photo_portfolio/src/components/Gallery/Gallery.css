@@ -4,7 +4,8 @@
   box-sizing: border-box;
   perspective: 1500px;
   overflow:hidden;
-  container-type: size
+  container-type: size;
+  touch-action: none;
 }
 
 .gallery-window::-webkit-scrollbar { display: none; }

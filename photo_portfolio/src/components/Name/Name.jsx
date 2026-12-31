@@ -13,7 +13,7 @@ export default function Name() {
   const isPhone = useMediaQuery('(max-width: 768px)')
 
   useGSAP(() => {
-    gsap.to('.main-header', {duration: 2, scrambleText: "FELICIANO."});
+    gsap.to('.main-header', {duration: 2, scrambleText: isPhone ? "F." : "FELICIANO." });
   }, [])
 
   return (
